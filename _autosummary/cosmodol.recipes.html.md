@@ -11,7 +11,7 @@ Layer C of the architecture. Built only by composition over Layer B
 |-------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------|
 | [`strip_system_fields`](#cosmodol.recipes.strip_system_fields)(item)                      | Return `item` with Cosmos system fields removed.                                 |
 
-### cosmodol.recipes.cosmos_store(, database, container, connection=None, credential=None, connection_string=None, endpoint=None, key=None, partition_key_value=None, partition_key_path=None, value_codec=None, strip_system_fields=True)
+### cosmodol.recipes.cosmos_store(`*`, database, container, connection=None, credential=None, connection_string=None, endpoint=None, key=None, partition_key_value=None, partition_key_path=None, value_codec=None, strip_system_fields=True)
 
 Build a ready-to-use Cosmos store (`CosmosItems` or `CosmosPartitionedItems`).
 

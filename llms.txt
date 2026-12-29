@@ -2,23 +2,22 @@
 
 > Azure Cosmos DB Data Object Layer — dol-style Mapping interfaces over the NoSQL/Core API.
 
-
 ## Pages
 
-- [cosmodol](index.html.md): Azure &#42;&#42;Cosmos DB&#42;&#42; Data Object Layer — access Cosmos DB through a &#96;dict&#96;-like
-- [API reference](api.html.md): | &#96;cosmodol&#96;   | Access Azure Cosmos DB (NoSQL/Core API) through a Mapping interface.   |
+- [cosmodol](index.html.md): Azure Cosmos DB Data Object Layer — access Cosmos DB through a dict-like
+- [API reference](api.html.md): | cosmodol | Access Azure Cosmos DB (NoSQL/Core API) through a Mapping interface. |
 - [cosmodol](_autosummary/cosmodol.html.md): Access Azure Cosmos DB (NoSQL/Core API) through a Mapping interface.
 - [cosmodol.base](_autosummary/cosmodol.base.html.md): Close-to-metal CRUD facade for Cosmos DB.
 - [cosmodol.connection](_autosummary/cosmodol.connection.html.md): Connection-layer for cosmodol.
 - [cosmodol.errors](_autosummary/cosmodol.errors.html.md): Custom exceptions and error-translation decorator for cosmodol.
 - [cosmodol.ops](_autosummary/cosmodol.ops.html.md): Key-taking operations, as free functions over the caller’s (possibly wrapped) store.
 - [cosmodol.recipes](_autosummary/cosmodol.recipes.html.md): Convenience wrappers and factories for cosmodol.
-- [cosmodol.routing](_autosummary/cosmodol.routing.html.md): Route an operation through a wrapped store’s own &#96;&#95;&#95;setitem&#95;&#95;&#96;/&#96;&#95;&#95;delitem&#95;&#95;&#96;.
+- [cosmodol.routing](_autosummary/cosmodol.routing.html.md): Route an operation through a wrapped store’s own &#95;&#95;setitem&#95;&#95;/&#95;&#95;delitem&#95;&#95;.
 - [cosmodol.stores](_autosummary/cosmodol.stores.html.md): Mapping stores over a Cosmos DB container.
 - [cosmodol.testing](_autosummary/cosmodol.testing.html.md): Testing helpers for cosmodol — emulator fixture and a minimal in-memory fake.
 - [cosmodol.trees](_autosummary/cosmodol.trees.html.md): Tree-shaped stores: mapping-of-databases and mapping-of-containers.
-- [For AI agents](ai-agents.html.md): &#96;cosmodol&#96; ships artifacts for coding agents alongside its code. This page lists
-- [About this build](about-this-build.html.md): This documentation was built on &#42;&#42;2026-11-21 17:32 UTC&#42;&#42; from commit &lt;a href="https://github.com/i2m...
+- [For AI agents](ai-agents.html.md): cosmodol ships artifacts for coding agents alongside its code. This page lists
+- [About this build](about-this-build.html.md): This documentation was built on 2026-12-29 19:51 UTC from commit 5af3c45 on branch master, for cosmo...
 
 ## Optional
 

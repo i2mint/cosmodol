@@ -86,7 +86,7 @@ Bases: [`KeyError`](https://docs.python.org/3/builtins/exceptions.html#KeyError)
 
 Raised when a Cosmos container does not exist.
 
-### *class* cosmodol.CosmosAccount(connection=None, , database_factory=None)
+### *class* cosmodol.CosmosAccount(connection=None, `*`, database_factory=None)
 
 Bases: `KvReader`
 
@@ -131,7 +131,7 @@ Accepts:
 * **Return type:**
   [`CosmosConnection`](cosmodol.connection.html.md#cosmodol.connection.CosmosConnection)
 
-### *class* cosmodol.CosmosDatabase(database, , connection=None, store_factory=None)
+### *class* cosmodol.CosmosDatabase(database, `*`, connection=None, store_factory=None)
 
 Bases: `KvReader`
 
@@ -149,7 +149,7 @@ Mapping of container name → `ContainerProxy` (or store-wrapped form).
     the value returned by `__getitem__`. Defaults to passing the
     `ContainerProxy` through.
 
-### *class* cosmodol.CosmosItems(container, , partition_key_value, partition_key_path=None, connection=None, inject_id=True, inject_partition_key=True, strict_keys=True, strip_system_fields=True, record_ru=None)
+### *class* cosmodol.CosmosItems(container, `*`, partition_key_value, partition_key_path=None, connection=None, inject_id=True, inject_partition_key=True, strict_keys=True, strip_system_fields=True, record_ru=None)
 
 Bases: `KvPersister`
 
@@ -174,7 +174,7 @@ Keys are item `id` strings; values are JSON-dict items. The store auto-injects
   * **record_ru** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)[[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`float`](https://docs.python.org/3/builtins/functions.html#float)], [`None`](https://docs.python.org/3/builtins/constants.html#None)]]) – Optional callback `(op_name, ru) -> None` invoked after each
     metal-layer op. Useful for Prometheus / logging.
 
-#### query(sql, , parameters=None)
+#### query(sql, `*`, parameters=None)
 
 Run a SQL query scoped to this partition. Yields raw item dicts (no stripping).
 
@@ -185,7 +185,7 @@ passed through any `dol` wrapper around this store.
 * **Return type:**
   [`Iterator`](https://docs.python.org/3/library/typing.html#typing.Iterator)[[`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)]
 
-### *class* cosmodol.CosmosPartitionedItems(container, , partition_key_path=None, connection=None, inject_id=True, inject_partition_key=True, strict_keys=True, strip_system_fields=True, record_ru=None, len_via_query=False, silent_full_scan=False)
+### *class* cosmodol.CosmosPartitionedItems(container, `*`, partition_key_path=None, connection=None, inject_id=True, inject_partition_key=True, strict_keys=True, strip_system_fields=True, record_ru=None, len_via_query=False, silent_full_scan=False)
 
 Bases: `KvPersister`
 
@@ -211,7 +211,7 @@ Iteration is cross-partition; the first call emits a `UserWarning` (silence with
   * **len_via_query** ([`bool`](https://docs.python.org/3/builtins/functions.html#bool)) – If True, `__len__` runs a (cross-partition) COUNT query.
   * **silent_full_scan** ([`bool`](https://docs.python.org/3/builtins/functions.html#bool)) – If True, `__iter__` does not emit the cross-partition warning.
 
-#### query(sql, , parameters=None, partition_key=None, cross_partition=False)
+#### query(sql, `*`, parameters=None, partition_key=None, cross_partition=False)
 
 Pass-through to `base.query`: raw Cosmos ids and documents, as for
 `CosmosItems.query`; `partition_key` is a stored partition-key value.
@@ -286,7 +286,7 @@ Alias for field number 1
 
 Alias for field number 0
 
-### cosmodol.add_container(db_store, name, , partition_key_path='/id', throughput=None, indexing_policy=None, default_ttl=None, unique_key_policy=None, conflict_resolution_policy=None, \*\*extra)
+### cosmodol.add_container(db_store, name, `*`, partition_key_path='/id', throughput=None, indexing_policy=None, default_ttl=None, unique_key_policy=None, conflict_resolution_policy=None, \*\*extra)
 
 Create a container named `name` (in the caller’s key space) in `db_store`.
 
@@ -309,7 +309,7 @@ here (the value a layer passes down is ignored).
 * **Returns:**
   The SDK’s `ContainerProxy`.
 
-### cosmodol.add_database(account_store, name, , throughput=None, \*\*extra)
+### cosmodol.add_database(account_store, name, `*`, throughput=None, \*\*extra)
 
 Create database `name` (in the caller’s key space).
 
@@ -332,7 +332,7 @@ Transactional batch within one logical partition.
 * **Returns:**
   List of per-op result dicts as returned by the SDK.
 
-### cosmodol.batch_items(store, operations, , unguarded_patch=False)
+### cosmodol.batch_items(store, operations, `*`, unguarded_patch=False)
 
 Transactional batch within the store’s partition, in the caller’s key space.
 
@@ -359,7 +359,7 @@ opaque to any key mapping; use `cosmodol.batch(container, triples, partition_key
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)]
 
-### cosmodol.cosmos_store(, database, container, connection=None, credential=None, connection_string=None, endpoint=None, key=None, partition_key_value=None, partition_key_path=None, value_codec=None, strip_system_fields=True)
+### cosmodol.cosmos_store(`*`, database, container, connection=None, credential=None, connection_string=None, endpoint=None, key=None, partition_key_value=None, partition_key_path=None, value_codec=None, strip_system_fields=True)
 
 Build a ready-to-use Cosmos store (`CosmosItems` or `CosmosPartitionedItems`).
 
@@ -390,7 +390,7 @@ The store flavor is chosen based on which partition-key kwarg is passed:
 * **Returns:**
   A `CosmosItems` or `CosmosPartitionedItems` instance, possibly codec-wrapped.
 
-### cosmodol.delete_container(db_store, name, , force=False)
+### cosmodol.delete_container(db_store, name, `*`, force=False)
 
 Drop container `name` (in the caller’s key space); `force` empties it first.
 
@@ -402,7 +402,7 @@ refuses it as usual. Not recoverable without a Cosmos backup.
 * **Return type:**
   [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### cosmodol.delete_database(account_store, name, , force=False)
+### cosmodol.delete_database(account_store, name, `*`, force=False)
 
 Drop database `name` (in the caller’s key space); `force` drops its containers.
 
@@ -412,7 +412,7 @@ database. Not recoverable without a Cosmos backup.
 * **Return type:**
   [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### cosmodol.partition(store, pk_value, , wrap=None)
+### cosmodol.partition(store, pk_value, `*`, wrap=None)
 
 Narrow a `CosmosPartitionedItems` to one partition; zero round-trips.
 
@@ -443,7 +443,7 @@ Cheaper than a `SELECT VALUE COUNT(1)` query — ~1 RU vs ≥ 2.3 RU.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`bool`](https://docs.python.org/3/builtins/functions.html#bool), [`ResponseHeaders`](cosmodol.base.html.md#cosmodol.base.ResponseHeaders)]
 
-### cosmodol.point_delete(container, id, partition_key, , etag=None)
+### cosmodol.point_delete(container, id, partition_key, `*`, etag=None)
 
 Point delete. Raises `ItemNotFoundError` on missing.
 
@@ -457,14 +457,14 @@ Point read of one item. ~1 RU/KB. Raises `ItemNotFoundError` on missing.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict), [`ResponseHeaders`](cosmodol.base.html.md#cosmodol.base.ResponseHeaders)]
 
-### cosmodol.point_replace(container, id, body, partition_key, , etag=None)
+### cosmodol.point_replace(container, id, body, partition_key, `*`, etag=None)
 
 Full replace of an item. With `etag`, performs an If-Match conditional write.
 
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict), [`ResponseHeaders`](cosmodol.base.html.md#cosmodol.base.ResponseHeaders)]
 
-### cosmodol.point_upsert(container, body, , etag=None)
+### cosmodol.point_upsert(container, body, `*`, etag=None)
 
 Insert-or-replace an item. `id` and the partition-key value are extracted from
 `body`.
@@ -476,7 +476,7 @@ Insert-or-replace an item. `id` and the partition-key value are extracted from
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict), [`ResponseHeaders`](cosmodol.base.html.md#cosmodol.base.ResponseHeaders)]
 
-### cosmodol.query(container, sql, , parameters=None, partition_key=None, cross_partition=False, max_item_count=None)
+### cosmodol.query(container, sql, `*`, parameters=None, partition_key=None, cross_partition=False, max_item_count=None)
 
 Run a SQL query. Yields dicts.
 
@@ -486,7 +486,7 @@ Either pass `partition_key=` (cheap, single-partition) or
 * **Return type:**
   [`Iterator`](https://docs.python.org/3/library/typing.html#typing.Iterator)[[`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)]
 
-### cosmodol.replace_item(store, k, v, , etag=None)
+### cosmodol.replace_item(store, k, v, `*`, etag=None)
 
 Full replace of the existing item at key `k`, optionally ETag-conditional.
 
@@ -506,7 +506,7 @@ does not exist, and with a precondition error if `etag` no longer matches.
   The stored document as Cosmos returned it (leaf form; system fields stripped if the
   leaf strips them).
 
-### cosmodol.resolve_credential(, credential=None, connection_string=None, endpoint=None, key=None)
+### cosmodol.resolve_credential(`*`, credential=None, connection_string=None, endpoint=None, key=None)
 
 Resolve a credential into a normalized form that can build a `CosmosClient`.
 

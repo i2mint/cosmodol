@@ -16,7 +16,7 @@ See `misc/docs/architecture.md` Layer B and `misc/docs/design_decisions.md` §3.
 |----------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------|
 | [`CosmosPartitionedItems`](#cosmodol.stores.CosmosPartitionedItems)(container, \*[, ...])      | `MutableMapping[tuple[str, str], dict]` over all partitions of a container.   |
 
-### *class* cosmodol.stores.CosmosItems(container, , partition_key_value, partition_key_path=None, connection=None, inject_id=True, inject_partition_key=True, strict_keys=True, strip_system_fields=True, record_ru=None)
+### *class* cosmodol.stores.CosmosItems(container, `*`, partition_key_value, partition_key_path=None, connection=None, inject_id=True, inject_partition_key=True, strict_keys=True, strip_system_fields=True, record_ru=None)
 
 Bases: `KvPersister`
 
@@ -41,7 +41,7 @@ Keys are item `id` strings; values are JSON-dict items. The store auto-injects
   * **record_ru** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)[[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`float`](https://docs.python.org/3/builtins/functions.html#float)], [`None`](https://docs.python.org/3/builtins/constants.html#None)]]) – Optional callback `(op_name, ru) -> None` invoked after each
     metal-layer op. Useful for Prometheus / logging.
 
-#### query(sql, , parameters=None)
+#### query(sql, `*`, parameters=None)
 
 Run a SQL query scoped to this partition. Yields raw item dicts (no stripping).
 
@@ -52,7 +52,7 @@ passed through any `dol` wrapper around this store.
 * **Return type:**
   [`Iterator`](https://docs.python.org/3/library/typing.html#typing.Iterator)[[`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)]
 
-### *class* cosmodol.stores.CosmosPartitionedItems(container, , partition_key_path=None, connection=None, inject_id=True, inject_partition_key=True, strict_keys=True, strip_system_fields=True, record_ru=None, len_via_query=False, silent_full_scan=False)
+### *class* cosmodol.stores.CosmosPartitionedItems(container, `*`, partition_key_path=None, connection=None, inject_id=True, inject_partition_key=True, strict_keys=True, strip_system_fields=True, record_ru=None, len_via_query=False, silent_full_scan=False)
 
 Bases: `KvPersister`
 
@@ -78,7 +78,7 @@ Iteration is cross-partition; the first call emits a `UserWarning` (silence with
   * **len_via_query** ([`bool`](https://docs.python.org/3/builtins/functions.html#bool)) – If True, `__len__` runs a (cross-partition) COUNT query.
   * **silent_full_scan** ([`bool`](https://docs.python.org/3/builtins/functions.html#bool)) – If True, `__iter__` does not emit the cross-partition warning.
 
-#### query(sql, , parameters=None, partition_key=None, cross_partition=False)
+#### query(sql, `*`, parameters=None, partition_key=None, cross_partition=False)
 
 Pass-through to `base.query`: raw Cosmos ids and documents, as for
 `CosmosItems.query`; `partition_key` is a stored partition-key value.

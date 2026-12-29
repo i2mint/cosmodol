@@ -17,7 +17,7 @@ Container/database creation is NOT via `__setitem__` — too parameter-rich; use
 |--------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------|
 | [`CosmosDatabase`](#cosmodol.trees.CosmosDatabase)(database, \*[, connection, ...]) | Mapping of container name → `ContainerProxy` (or store-wrapped form). |
 
-### *class* cosmodol.trees.CosmosAccount(connection=None, , database_factory=None)
+### *class* cosmodol.trees.CosmosAccount(connection=None, `*`, database_factory=None)
 
 Bases: `KvReader`
 
@@ -27,7 +27,7 @@ Mapping of database name → `CosmosDatabase`.
 `__delitem__` refuses non-empty databases; use
 `cosmodol.delete_database(account_store, name, force=True)`.
 
-### *class* cosmodol.trees.CosmosDatabase(database, , connection=None, store_factory=None)
+### *class* cosmodol.trees.CosmosDatabase(database, `*`, connection=None, store_factory=None)
 
 Bases: `KvReader`
 

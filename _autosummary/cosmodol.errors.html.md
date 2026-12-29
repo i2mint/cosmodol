@@ -80,7 +80,7 @@ Bases: [`ValueError`](https://docs.python.org/3/builtins/exceptions.html#ValueEr
 Raised when a written body’s `id` (or partition-key value) disagrees with the
 inferred value (from the dict key). See `misc/docs/design_decisions.md` §9.
 
-### *class* cosmodol.errors.MovedToFunction(replacement, , reason='')
+### *class* cosmodol.errors.MovedToFunction(replacement, `*`, reason='')
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 

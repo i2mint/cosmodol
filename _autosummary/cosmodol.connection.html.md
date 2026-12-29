@@ -50,7 +50,7 @@ Accepts:
 * **Return type:**
   [`CosmosConnection`](#cosmodol.connection.CosmosConnection)
 
-### cosmodol.connection.resolve_credential(, credential=None, connection_string=None, endpoint=None, key=None)
+### cosmodol.connection.resolve_credential(`*`, credential=None, connection_string=None, endpoint=None, key=None)
 
 Resolve a credential into a normalized form that can build a `CosmosClient`.
 

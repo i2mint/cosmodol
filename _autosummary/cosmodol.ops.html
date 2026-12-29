@@ -300,8 +300,8 @@ wrapper, <code class="docutils literal notranslate"><span class="pre">dol.disabl
 only by <code class="docutils literal notranslate"><span class="pre">__contains__</span></code>.</p></li>
 <li><p><strong>Write-through caches</strong> see the value they would see for <code class="docutils literal notranslate"><span class="pre">store[k]</span> <span class="pre">=</span> <span class="pre">v</span></code>. A cache
 that only fills on reads (<code class="docutils literal notranslate"><span class="pre">dol.cache_vals</span></code>) is stale after any write, mapping or not.</p></li>
-<li><p><strong>A layer that writes another key first</strong> (an index, an audit record), **writes twice,
-or swallows the write** makes the function raise <code class="docutils literal notranslate"><span class="pre">cosmodol.routing.RedirectError</span></code>;
+<li><p><strong>A layer that writes another key first</strong> (an index, an audit record), <strong>writes twice,
+or swallows the write</strong> makes the function raise <code class="docutils literal notranslate"><span class="pre">cosmodol.routing.RedirectError</span></code>;
 the leaf refuses any write but the expected one, before acting. An error a layer
 catches is re-raised to the caller.</p></li>
 </ul>
@@ -592,7 +592,7 @@ leaf strips them).</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=bf6d79ad"></script>
+</div><script src="../_static/documentation_options.js?v=4bb83394"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

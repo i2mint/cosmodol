@@ -1,38 +1,38 @@
 {
   "schema_version": 1,
-  "built_at": "2026-11-21T17:32:10Z",
+  "built_at": "2026-12-29T19:51:29Z",
   "package": {
     "name": "cosmodol",
-    "version": "0.0.9",
+    "version": "0.0.10",
     "display_name": "cosmodol",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "4f08879b3a90618d32ede980cbb0ef5f8016cace",
-    "short_commit": "4f08879",
+    "commit": "5af3c455945359e5e5a4a4afd049cf9773ae5dda",
+    "short_commit": "5af3c45",
     "branch": "master",
     "tags": [
-      "0.0.9"
+      "0.0.10"
     ],
     "dirty": false,
     "remote_url": "https://github.com/i2mint/cosmodol",
-    "commit_url": "https://github.com/i2mint/cosmodol/commit/4f08879b3a90618d32ede980cbb0ef5f8016cace",
+    "commit_url": "https://github.com/i2mint/cosmodol/commit/5af3c455945359e5e5a4a4afd049cf9773ae5dda",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "i2mint/cosmodol",
-    "sha": "462eeebd809b29a42768859ac4e537a04ea047e3",
+    "sha": "f5789e7d1aab0455dcde2010d8860a730986a75d",
     "sha_in_history": true,
     "ref": "refs/heads/master",
     "ref_name": "master",
-    "run_id": "44930410158",
-    "run_url": "https://github.com/i2mint/cosmodol/actions/runs/44930410158",
+    "run_id": "52600332693",
+    "run_url": "https://github.com/i2mint/cosmodol/actions/runs/52600332693",
     "server_url": "https://github.com"
   },
   "tools": {
-    "epythet": "0.2.22",
+    "epythet": "0.2.36",
     "sphinx": "9.1.1",
     "docutils": "0.22.4",
     "python": "3.12.16"
@@ -62,11 +62,11 @@
   },
   "pypi": {
     "checked": true,
-    "latest": "0.0.9",
+    "latest": "0.0.10",
     "relation": "same",
     "error": null
   },
-  "reproduce": "git clone https://github.com/i2mint/cosmodol && cd cosmodol\ngit checkout 4f08879b3a90618d32ede980cbb0ef5f8016cace\npip install \"epythet==0.2.22\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/i2mint/cosmodol && cd cosmodol\ngit checkout 5af3c455945359e5e5a4a4afd049cf9773ae5dda\npip install \"epythet==0.2.36\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
     "aligned": true,

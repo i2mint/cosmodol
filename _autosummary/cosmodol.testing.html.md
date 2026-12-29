@@ -18,7 +18,7 @@ for fast in-memory testing of the metal layer without any SDK / network.
 | [`FakeContainerProxy`](#cosmodol.testing.FakeContainerProxy)(\*[, container_id, ...])   | A dict-of-dicts-backed stand-in for `azure.cosmos.ContainerProxy`.   |
 |------------------------------------------------------------------------------------------------|----------------------------------------------------------------------|
 
-### *class* cosmodol.testing.FakeContainerProxy(, container_id='fake-container', partition_key_path='/id')
+### *class* cosmodol.testing.FakeContainerProxy(`*`, container_id='fake-container', partition_key_path='/id')
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -36,7 +36,7 @@ re-raised. Supports `create`/`upsert`/`replace`/`read`/`delete`.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)]
 
-#### query_items(query, , parameters=None, partition_key=None, enable_cross_partition_query=False, max_item_count=None, \*\*\_kw)
+#### query_items(query, `*`, parameters=None, partition_key=None, enable_cross_partition_query=False, max_item_count=None, \*\*\_kw)
 
 Very small SQL emulator: supports COUNT(1) and projections of c.id / c.<pk>.
 
@@ -45,7 +45,7 @@ Sufficient for the queries cosmodol issues internally. Real SQL is out of scope.
 * **Return type:**
   [`Iterator`](https://docs.python.org/3/library/typing.html#typing.Iterator)[[`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)]
 
-### cosmodol.testing.cosmos_emulator(container_name=None, , wait=60.0)
+### cosmodol.testing.cosmos_emulator(container_name=None, `*`, wait=60.0)
 
 Context manager that ensures the Linux vNext emulator is running.
 

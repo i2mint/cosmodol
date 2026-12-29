@@ -45,8 +45,8 @@ mapping write:
   only by `__contains__`.
 - **Write-through caches** see the value they would see for `store[k] = v`. A cache
   that only fills on reads (`dol.cache_vals`) is stale after any write, mapping or not.
-- **A layer that writes another key first** (an index, an audit record), \*\*writes twice,
-  or swallows the write\*\* makes the function raise `cosmodol.routing.RedirectError`;
+- **A layer that writes another key first** (an index, an audit record), **writes twice,
+  or swallows the write** makes the function raise `cosmodol.routing.RedirectError`;
   the leaf refuses any write but the expected one, before acting. An error a layer
   catches is re-raised to the caller.
 
@@ -90,7 +90,7 @@ What remains outside a function’s reach, stated rather than hidden (s3dol ADR-
 
 Operations `batch_items` accepts, and whether each carries a value.
 
-### cosmodol.ops.add_container(db_store, name, , partition_key_path='/id', throughput=None, indexing_policy=None, default_ttl=None, unique_key_policy=None, conflict_resolution_policy=None, \*\*extra)
+### cosmodol.ops.add_container(db_store, name, `*`, partition_key_path='/id', throughput=None, indexing_policy=None, default_ttl=None, unique_key_policy=None, conflict_resolution_policy=None, \*\*extra)
 
 Create a container named `name` (in the caller’s key space) in `db_store`.
 
@@ -113,7 +113,7 @@ here (the value a layer passes down is ignored).
 * **Returns:**
   The SDK’s `ContainerProxy`.
 
-### cosmodol.ops.add_database(account_store, name, , throughput=None, \*\*extra)
+### cosmodol.ops.add_database(account_store, name, `*`, throughput=None, \*\*extra)
 
 Create database `name` (in the caller’s key space).
 
@@ -122,7 +122,7 @@ Returns the leaf’s value for it (its `database_factory` output, a
 `CosmosDatabase` by default), not `account_store[name]`: a wrapper that does not
 expose the new name would otherwise raise after the database was created.
 
-### cosmodol.ops.batch_items(store, operations, , unguarded_patch=False)
+### cosmodol.ops.batch_items(store, operations, `*`, unguarded_patch=False)
 
 Transactional batch within the store’s partition, in the caller’s key space.
 
@@ -149,7 +149,7 @@ opaque to any key mapping; use `cosmodol.batch(container, triples, partition_key
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)]
 
-### cosmodol.ops.delete_container(db_store, name, , force=False)
+### cosmodol.ops.delete_container(db_store, name, `*`, force=False)
 
 Drop container `name` (in the caller’s key space); `force` empties it first.
 
@@ -161,7 +161,7 @@ refuses it as usual. Not recoverable without a Cosmos backup.
 * **Return type:**
   [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### cosmodol.ops.delete_database(account_store, name, , force=False)
+### cosmodol.ops.delete_database(account_store, name, `*`, force=False)
 
 Drop database `name` (in the caller’s key space); `force` drops its containers.
 
@@ -171,7 +171,7 @@ database. Not recoverable without a Cosmos backup.
 * **Return type:**
   [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### cosmodol.ops.partition(store, pk_value, , wrap=None)
+### cosmodol.ops.partition(store, pk_value, `*`, wrap=None)
 
 Narrow a `CosmosPartitionedItems` to one partition; zero round-trips.
 
@@ -193,7 +193,7 @@ sub = partition(redacted_store, "tenant-1", wrap=my_value_codec)
 * **Return type:**
   [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)
 
-### cosmodol.ops.replace_item(store, k, v, , etag=None)
+### cosmodol.ops.replace_item(store, k, v, `*`, etag=None)
 
 Full replace of the existing item at key `k`, optionally ETag-conditional.
 

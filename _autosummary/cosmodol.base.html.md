@@ -77,7 +77,7 @@ Cheaper than a `SELECT VALUE COUNT(1)` query — ~1 RU vs ≥ 2.3 RU.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`bool`](https://docs.python.org/3/builtins/functions.html#bool), [`ResponseHeaders`](#cosmodol.base.ResponseHeaders)]
 
-### cosmodol.base.point_delete(container, id, partition_key, , etag=None)
+### cosmodol.base.point_delete(container, id, partition_key, `*`, etag=None)
 
 Point delete. Raises `ItemNotFoundError` on missing.
 
@@ -91,14 +91,14 @@ Point read of one item. ~1 RU/KB. Raises `ItemNotFoundError` on missing.
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict), [`ResponseHeaders`](#cosmodol.base.ResponseHeaders)]
 
-### cosmodol.base.point_replace(container, id, body, partition_key, , etag=None)
+### cosmodol.base.point_replace(container, id, body, partition_key, `*`, etag=None)
 
 Full replace of an item. With `etag`, performs an If-Match conditional write.
 
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict), [`ResponseHeaders`](#cosmodol.base.ResponseHeaders)]
 
-### cosmodol.base.point_upsert(container, body, , etag=None)
+### cosmodol.base.point_upsert(container, body, `*`, etag=None)
 
 Insert-or-replace an item. `id` and the partition-key value are extracted from
 `body`.
@@ -110,7 +110,7 @@ Insert-or-replace an item. `id` and the partition-key value are extracted from
 * **Return type:**
   [`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict), [`ResponseHeaders`](#cosmodol.base.ResponseHeaders)]
 
-### cosmodol.base.query(container, sql, , parameters=None, partition_key=None, cross_partition=False, max_item_count=None)
+### cosmodol.base.query(container, sql, `*`, parameters=None, partition_key=None, cross_partition=False, max_item_count=None)
 
 Run a SQL query. Yields dicts.
 

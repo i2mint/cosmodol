@@ -5,7 +5,7 @@ orphan: true
 
 # About this build
 
-This documentation was built on **2026-11-21 17:32 UTC** from commit <a href="https://github.com/i2mint/cosmodol/commit/4f08879b3a90618d32ede980cbb0ef5f8016cace"><code>4f08879</code></a> on branch <code>master</code>, for **cosmodol 0.0.9** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-29 19:51 UTC** from commit <a href="https://github.com/i2mint/cosmodol/commit/5af3c455945359e5e5a4a4afd049cf9773ae5dda"><code>5af3c45</code></a> on branch <code>master</code>, for **cosmodol 0.0.10** (from <code>pyproject.toml</code>).
 
 :::{note}
 Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
@@ -15,9 +15,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 | | |
 |---|---|
-| Commit | <a href="https://github.com/i2mint/cosmodol/commit/4f08879b3a90618d32ede980cbb0ef5f8016cace"><code>4f08879b3a90618d32ede980cbb0ef5f8016cace</code></a> |
+| Commit | <a href="https://github.com/i2mint/cosmodol/commit/5af3c455945359e5e5a4a4afd049cf9773ae5dda"><code>5af3c455945359e5e5a4a4afd049cf9773ae5dda</code></a> |
 | Branch | <code>master</code> |
-| Tags at this commit | <code>0.0.9</code> |
+| Tags at this commit | <code>0.0.10</code> |
 | Working tree | clean |
 | Remote | <code>https://github.com/i2mint/cosmodol</code> |
 
@@ -26,15 +26,15 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 | | |
 |---|---|
 | Repository | <code>i2mint/cosmodol</code> |
-| Run | <a href="https://github.com/i2mint/cosmodol/actions/runs/44930410158">44930410158</a> |
+| Run | <a href="https://github.com/i2mint/cosmodol/actions/runs/52600332693">52600332693</a> |
 | Ref | <code>refs/heads/master</code> |
-| Event commit | <code>462eeebd809b29a42768859ac4e537a04ea047e3</code> (in the history of the built commit) |
+| Event commit | <code>f5789e7d1aab0455dcde2010d8860a730986a75d</code> (in the history of the built commit) |
 
 ## Tools
 
 | | |
 |---|---|
-| epythet | 0.2.22 |
+| epythet | 0.2.36 |
 | Sphinx | 9.1.1 |
 | docutils | 0.22.4 |
 | Python | 3.12.16 |
@@ -53,14 +53,14 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/cosmodol/0.0.9/">0.0.9</a>, the same as the documented version.
+Latest release: <a href="https://pypi.org/project/cosmodol/0.0.10/">0.0.10</a>, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/cosmodol && cd cosmodol
-git checkout 4f08879b3a90618d32ede980cbb0ef5f8016cace
-pip install "epythet==0.2.22"
+git checkout 5af3c455945359e5e5a4a4afd049cf9773ae5dda
+pip install "epythet==0.2.36"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 
