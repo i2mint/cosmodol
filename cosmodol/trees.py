@@ -17,7 +17,7 @@ from typing import Any, Callable, Iterator, Optional, Union
 from azure.cosmos import CosmosClient, DatabaseProxy
 from dol import KvReader
 
-from cosmodol.connection import CosmosConnection
+from cosmodol.connection import _address_only, CosmosConnection
 from cosmodol.routing import claim
 from cosmodol.errors import (
     ContainerNotEmptyError,
@@ -227,7 +227,7 @@ class CosmosAccount(KvReader):
 
     def __repr__(self) -> str:
         try:
-            url = self._client.client_connection.url_connection
+            url = _address_only(self._client.client_connection.url_connection)
         except AttributeError:
             url = "<unknown>"
         return f"CosmosAccount(endpoint={url!r})"
