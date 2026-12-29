@@ -1,0 +1,46 @@
+{
+  "collection_duration_seconds": 0.7837393283843994,
+  "commit_message": "An address with an @ is not shown\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+  "commit_sha": "e50b73e09ab279bb2a27a0b8b09dfff8b42e6a9e",
+  "metrics": {
+    "coverage": {
+      "branch_coverage": 0.0,
+      "error": "No coverage file found",
+      "line_coverage": 0.0,
+      "statements_covered": 0,
+      "statements_total": 0
+    },
+    "umpyre_stats": {
+      "comment_lines": 83,
+      "comment_lines_ratio": 0.03157093952073031,
+      "docs_lines": 371,
+      "empty_lines": 436,
+      "empty_lines_ratio": 0.16584252567516167,
+      "files_analyzed": 10,
+      "function_lines": 1718,
+      "function_lines_ratio": 0.6534804108025866,
+      "mean_lines_per_function": 14.198347107438016,
+      "num_classes": 21,
+      "num_functions": 121,
+      "pypi_version": "0.0.9",
+      "total_lines": 2629
+    },
+    "wily": {
+      "cyclomatic_avg": 2.5134099616858236,
+      "files_analyzed": 17,
+      "maintainability_index": 60.72606911016748,
+      "total_loc": 4279
+    },
+    "workflow_status": {
+      "last_run_status": "success",
+      "last_success_timestamp": "2026-12-29T19:11:35Z",
+      "recent_failure_count": 0,
+      "run_url": "https://github.com/i2mint/cosmodol/actions/runs/52593435773",
+      "total_runs_analyzed": 10
+    }
+  },
+  "python_version": "3.10",
+  "schema_version": "1.0",
+  "timestamp": "2026-12-29T19:35:52.224302Z",
+  "workflow_status": {}
+}
