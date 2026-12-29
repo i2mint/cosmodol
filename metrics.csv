@@ -1,10 +1,8 @@
 metric,value
 schema_version,1.0
-timestamp,2026-12-29T18:28:59.630030Z
-commit_sha,77721fe004d1d818b75140ad80f0e8ba57ccf3c3
-commit_message,"The repr of a connection shows its address and which fields are set
-
-Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
+timestamp,2026-12-29T18:29:03.442131Z
+commit_sha,446f1c1f3bb6f13fc2c9140e8f44c50a7d2bccdc
+commit_message,Merge 77721fe004d1d818b75140ad80f0e8ba57ccf3c3 into 4f08879b3a90618d32ede980cbb0ef5f8016cace
 python_version,3.10
 metrics.umpyre_stats.num_functions,119
 metrics.umpyre_stats.num_classes,21
@@ -33,4 +31,4 @@ metrics.coverage.branch_coverage,0.0
 metrics.coverage.statements_covered,0
 metrics.coverage.statements_total,0
 metrics.coverage.error,No coverage file found
-collection_duration_seconds,0.5704574584960938
+collection_duration_seconds,0.7343144416809082
