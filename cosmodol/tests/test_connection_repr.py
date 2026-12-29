@@ -39,6 +39,8 @@ class _Extended(CosmosConnection):
         f"https://name.example.invalid;AccountKey={SECRET}",
         f"https://{USER_INFO}%40name.example.invalid",
         f"https://{USER_INFO}",
+        f"https://{SECRET}?x@name.example.invalid",
+        f"https://{SECRET}#x@name.example.invalid",
         f"https://name.example.invalid,{SECRET}",
         f"https://name.example.invalid\nAccountKey:{SECRET}",
         f"https://name.example.invalid/%3Fsig%3D{SECRET}",
@@ -95,16 +97,33 @@ def test_odd_client_options(options, shown):
 )
 def test_a_plain_address_is_shown(url):
     assert repr(CosmosConnection(endpoint=url)) == f"CosmosConnection(endpoint={url!r})"
-    assert (
-        repr(CosmosConnection(endpoint=url + "?a=b#c"))
-        == f"CosmosConnection(endpoint={url!r})"
-    )
+    for tail in ("?a=b#c", "#c", "?"):
+        assert repr(CosmosConnection(endpoint=url + tail)) == repr(
+            CosmosConnection(endpoint=url)
+        )
 
 
 @pytest.mark.parametrize("name", ["credential", "connection_string", "key"])
 @pytest.mark.parametrize("value", [SECRET, ""])
 def test_a_secret_that_is_set_is_said_to_be_set(name, value):
     assert repr(CosmosConnection(**{name: value})) == f"CosmosConnection({name}='***')"
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "https://name:sEkR3t",
+        "https://name:123456",
+        "https://[sEkR3t]",
+        "https://n\u00e4me.example.invalid",
+    ],
+)
+def test_what_is_no_plain_address_is_hidden(url):
+    assert repr(CosmosConnection(endpoint=url)) == "CosmosConnection(endpoint='***')"
+
+
+def test_the_options_are_hidden_in_a_dataclass_that_extends_it():
+    assert "value" not in repr(_Extended(client_kwargs={"name": "value"}))
 
 
 def test_nothing_set():
@@ -125,9 +144,13 @@ def test_a_wrapped_client_has_a_repr():
     assert repr(connection) == "CosmosConnection()"
 
 
-def test_a_known_consistency_level_is_shown():
-    text = repr(CosmosConnection(consistency_level="Session"))
-    assert text == "CosmosConnection(consistency_level='Session')"
+@pytest.mark.parametrize(
+    "level",
+    ["Strong", "BoundedStaleness", "Session", "ConsistentPrefix", "Eventual"],
+)
+def test_a_known_consistency_level_is_shown(level):
+    text = repr(CosmosConnection(consistency_level=level))
+    assert text == f"CosmosConnection(consistency_level={level!r})"
 
 
 @pytest.mark.parametrize(

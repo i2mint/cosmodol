@@ -150,7 +150,9 @@ def _address_only(url) -> Optional[str]:
     """
     if url is None:
         return None
-    address = re.split("[?#]", url)[0] if isinstance(url, str) else ""
+    if not isinstance(url, str) or "@" in url:  # the user info may hold a "?" or a "#"
+        return _HIDDEN
+    address = re.split("[?#]", url)[0]
     return address if _PLAIN_ADDRESS.fullmatch(address) else _HIDDEN
 
 
