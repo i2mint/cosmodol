@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import os
 import re
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from functools import cached_property
 from typing import Any, Optional, Union
@@ -130,6 +131,51 @@ def _default_aad_credential():
     return DefaultAzureCredential()
 
 
+_HIDDEN = "***"
+#: A web address without user info, query or escapes. Only what is known to be plain is
+#: shown, since a mistyped address can hold anything.
+_PLAIN_ADDRESS = re.compile(
+    r"https?://(\[[\da-f:.]+\]|[\w.-]+)(:\d{1,5})?(/[\w.~/+-]*)?",
+    flags=re.IGNORECASE | re.ASCII,
+)
+
+
+def _address_only(url) -> Optional[str]:
+    """``url`` without its query, or ``***`` if it is not a plain web address.
+
+    >>> _address_only("https://example.invalid/path?a=b")
+    'https://example.invalid/path'
+    >>> _address_only("a=b;c=d")
+    '***'
+    """
+    if url is None:
+        return None
+    if not isinstance(url, str) or "@" in url:  # the user info may hold a "?" or a "#"
+        return _HIDDEN
+    address = re.split("[?#]", url)[0]
+    return address if _PLAIN_ADDRESS.fullmatch(address) else _HIDDEN
+
+
+def _option_names(options):
+    """The names in ``options``, or ``***`` where there is something else."""
+    if not isinstance(options, Mapping):
+        return None if options is None else _HIDDEN
+    return sorted(
+        k if isinstance(k, str) and k.isidentifier() else _HIDDEN for k in options
+    )
+
+
+_CONSISTENCY_LEVELS = frozenset(
+    {"Strong", "BoundedStaleness", "Session", "ConsistentPrefix", "Eventual"}
+)
+
+
+def _known_level(level) -> Optional[str]:
+    if level is None or (isinstance(level, str) and level in _CONSISTENCY_LEVELS):
+        return level
+    return _HIDDEN
+
+
 @dataclass
 class CosmosConnection:
     """Holds a resolved credential and a lazy ``CosmosClient``.
@@ -146,12 +192,26 @@ class CosmosConnection:
         client_kwargs: extra kwargs forwarded to ``CosmosClient``.
     """
 
-    credential: CredentialLike = None
-    connection_string: Optional[str] = None
-    endpoint: Optional[str] = None
-    key: Optional[str] = None
-    consistency_level: Optional[str] = None
-    client_kwargs: dict = field(default_factory=dict)
+    # repr=False: a dataclass that extends this one must not show them either
+    credential: CredentialLike = field(default=None, repr=False)
+    connection_string: Optional[str] = field(default=None, repr=False)
+    endpoint: Optional[str] = field(default=None, repr=False)
+    key: Optional[str] = field(default=None, repr=False)
+    consistency_level: Optional[str] = field(default=None, repr=False)
+    client_kwargs: dict = field(default_factory=dict, repr=False)
+
+    def __repr__(self) -> str:
+        """Which fields are set, and the address. Secrets, and values that can hold one,
+        are not shown, since a repr ends up in logs, notebooks and tracebacks."""
+        shown = {
+            "endpoint": _address_only(self.endpoint),
+            "consistency_level": _known_level(self.consistency_level),
+            "client_kwargs": _option_names(self.client_kwargs),
+        }
+        for name in ("credential", "connection_string", "key"):
+            shown[name] = _HIDDEN if getattr(self, name) is not None else None
+        fields = ", ".join(f"{k}={v!r}" for k, v in shown.items() if v)
+        return f"{type(self).__name__}({fields})"
 
     @cached_property
     def _resolved(self) -> dict:
@@ -206,6 +266,4 @@ class CosmosConnection:
             return cls(**source)
         if source is None:
             return cls()
-        raise TypeError(
-            f"Cannot build CosmosConnection from {type(source).__name__}: {source!r}"
-        )
+        raise TypeError(f"Cannot build CosmosConnection from {type(source).__name__}")
