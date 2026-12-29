@@ -1,5 +1,5 @@
 {
-  "collection_duration_seconds": 0.7500948905944824,
+  "collection_duration_seconds": 0.5704574584960938,
   "commit_message": "The repr of a connection shows its address and which fields are set\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
   "commit_sha": "77721fe004d1d818b75140ad80f0e8ba57ccf3c3",
   "metrics": {
@@ -41,6 +41,6 @@
   },
   "python_version": "3.10",
   "schema_version": "1.0",
-  "timestamp": "2026-12-29T18:28:56.083959Z",
+  "timestamp": "2026-12-29T18:28:59.630030Z",
   "workflow_status": {}
 }
