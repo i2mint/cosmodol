@@ -1,7 +1,7 @@
 {
-  "collection_duration_seconds": 0.6336629390716553,
-  "commit_message": "The text of a connection shows plain addresses and names only\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-  "commit_sha": "9592e754f1c018d45110bea03a7ad41ff15513ee",
+  "collection_duration_seconds": 0.8018791675567627,
+  "commit_message": "Merge 9592e754f1c018d45110bea03a7ad41ff15513ee into 4f08879b3a90618d32ede980cbb0ef5f8016cace",
+  "commit_sha": "ba3e7737bfdfeda79728dee1a15cb0ebd1764e52",
   "metrics": {
     "coverage": {
       "branch_coverage": 0.0,
@@ -41,6 +41,6 @@
   },
   "python_version": "3.10",
   "schema_version": "1.0",
-  "timestamp": "2026-12-29T19:11:20.368475Z",
+  "timestamp": "2026-12-29T19:11:28.677013Z",
   "workflow_status": {}
 }
